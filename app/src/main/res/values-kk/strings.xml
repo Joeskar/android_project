@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Мои задачи</string>
+    <string name="greeting">Ассалаумағалейкум, %1$s!</string>
+    <string name="task_list_title">Ақылды жоспарлаушы</string>
+    <string name="task_input_hint">Жаңа міндет енгізіңіз&#8230;</string>
+    <string name="add_button">Қосу</string>
+    <string name="empty_tasks">Міндеттер тізімі бос. Бірінші міндетті қосыңыз!</string>
+    <string name="filter_all">Барлығы</string>
+    <string name="filter_active">Белсенді</string>
+    <string name="filter_completed">Аяқталған</string>
+    <string name="category_label">Санат:</string>
+    <string name="priority_label">Басымдық:</string>
+    <string name="delete_button">Жою</string>
+    <string name="cat_all">Барлығы</string>
+    <string name="cat_work">Жұмыс</string>
+    <string name="cat_study">Оқу</string>
+    <string name="cat_personal">Жеке</string>
+    <string name="cat_shopping">Сауда</string>
+    <string name="prio_high">Жоғары</string>
+    <string name="prio_medium">Орташа</string>
+    <string name="prio_low">Төмен</string>
+</resources>

@@ -11,6 +11,10 @@
     <string name="category_label">Категория:</string>
     <string name="priority_label">Приоритет:</string>
     <string name="delete_button">Удалить</string>
+    <string name="edit_button">Изменить</string>
+    <string name="edit_dialog_title">Редактировать задачу</string>
+    <string name="save_button">Сохранить</string>
+    <string name="cancel_button">Отмена</string>
     <string name="cat_all">Все</string>
     <string name="cat_work">Работа</string>
     <string name="cat_study">Учеба</string>

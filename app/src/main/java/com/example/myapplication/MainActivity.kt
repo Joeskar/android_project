@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -117,6 +118,10 @@ fun SmartTaskTrackerScreen(modifier: Modifier = Modifier) {
     var selectedCategory by rememberSaveable { mutableStateOf("Все") }
     var selectedPriority by rememberSaveable { mutableStateOf("Средний") }
     var filterTab by rememberSaveable { mutableStateOf(0) }
+    var editingTaskId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var editTitle by rememberSaveable { mutableStateOf("") }
+    var editCategory by rememberSaveable { mutableStateOf("Личное") }
+    var editPriority by rememberSaveable { mutableStateOf("Средний") }
 
     val categories = listOf("Все", "Работа", "Учеба", "Личное", "Покупки")
     val categoryStringRes = mapOf(
@@ -315,20 +320,105 @@ fun SmartTaskTrackerScreen(modifier: Modifier = Modifier) {
                                     textDecoration = if (task.isCompleted) TextDecoration.LineThrough else TextDecoration.None
                                 )
                             }
-                            TextButton(
-                                onClick = {
-                                    tasks.removeAll { it.id == task.id }
-                                }
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(
-                                    text = stringResource(R.string.delete_button),
-                                    color = MaterialTheme.colorScheme.error
-                                )
+                                TextButton(
+                                    onClick = {
+                                        editingTaskId = task.id
+                                        editTitle = task.title
+                                        editCategory = if (task.category == "Все") "Личное" else task.category
+                                        editPriority = task.priority
+                                    }
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.edit_button),
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                                TextButton(
+                                    onClick = {
+                                        tasks.removeAll { it.id == task.id }
+                                    }
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.delete_button),
+                                        color = MaterialTheme.colorScheme.error
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
+        }
+
+        if (editingTaskId != null) {
+            AlertDialog(
+                onDismissRequest = { editingTaskId = null },
+                title = { Text(text = stringResource(R.string.edit_dialog_title)) },
+                text = {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedTextField(
+                            value = editTitle,
+                            onValueChange = { editTitle = it },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Text(text = stringResource(R.string.category_label), style = MaterialTheme.typography.labelMedium)
+                        ScrollableTabRow(
+                            selectedTabIndex = categories.filter { it != "Все" }.indexOf(editCategory).coerceAtLeast(0),
+                            edgePadding = 0.dp
+                        ) {
+                            categories.filter { it != "Все" }.forEach { cat ->
+                                Tab(
+                                    selected = editCategory == cat,
+                                    onClick = { editCategory = cat },
+                                    text = { Text(stringResource(categoryStringRes[cat] ?: R.string.cat_personal)) }
+                                )
+                            }
+                        }
+                        Text(text = stringResource(R.string.priority_label), style = MaterialTheme.typography.labelMedium)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            priorities.forEach { prio ->
+                                FilterChip(
+                                    selected = editPriority == prio,
+                                    onClick = { editPriority = prio },
+                                    label = { Text(stringResource(priorityStringRes[prio] ?: R.string.prio_medium)) }
+                                )
+                            }
+                        }
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            if (editTitle.isNotBlank()) {
+                                val index = tasks.indexOfFirst { it.id == editingTaskId }
+                                if (index != -1) {
+                                    tasks[index] = tasks[index].copy(
+                                        title = editTitle.trim(),
+                                        category = editCategory,
+                                        priority = editPriority
+                                    )
+                                }
+                                editingTaskId = null
+                            }
+                        }
+                    ) {
+                        Text(text = stringResource(R.string.save_button))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { editingTaskId = null }) {
+                        Text(text = stringResource(R.string.cancel_button))
+                    }
+                }
+            )
         }
     }
 }

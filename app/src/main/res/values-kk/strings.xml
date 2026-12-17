@@ -11,6 +11,10 @@
     <string name="category_label">Санат:</string>
     <string name="priority_label">Басымдық:</string>
     <string name="delete_button">Жою</string>
+    <string name="edit_button">Өзгерту</string>
+    <string name="edit_dialog_title">Міндетті өзгерту</string>
+    <string name="save_button">Сақтау</string>
+    <string name="cancel_button">Болдырмау</string>
     <string name="cat_all">Барлығы</string>
     <string name="cat_work">Жұмыс</string>
     <string name="cat_study">Оқу</string>
